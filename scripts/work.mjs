@@ -54,7 +54,7 @@ function poster(t, p, i, phone) {
   const k = 0.72, size = 9 * CELL * k;
   const mx = phone ? w - pad - size : right ? 52 : tx, my = phone ? ch + pad + 24 : pad + 18;
   const mark = p.icon.flatMap((row, r) => [...row].map((v, c) => (v === '#' ? `<g class="m" style="animation-delay:${(0.2 + c * 0.05 + (8 - r) * 0.03).toFixed(2)}s">${rect(c * CELL, r * CELL, t.accent)}</g>` : ''))).join('');
-  const ms = phone ? 0.5 : k;
+  const ms = phone ? 0.44 : k;
 
   let x = tx;
   const tags = p.tags.map((tag) => {
