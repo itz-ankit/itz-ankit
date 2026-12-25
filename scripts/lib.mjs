@@ -19,15 +19,19 @@ export const FONTS = [500, 700]
 export const rect = (x, y, fill, extra = '') =>
   `<rect x="${x}" y="${y}" width="${BLOCK}" height="${BLOCK}" rx="${RX}" fill="${fill}"${extra}/>`;
 
-export function svg({ w, h, t, title, css = '', body }) {
+export function svg({ w, h, t, title, css = '', body, bare = false }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${title}">
 <title>${title}</title>
 <style>${FONTS}text{font-family:G,system-ui,sans-serif;font-weight:500}.b{font-weight:700}${css}</style>
 <clipPath id="c"><rect width="${w}" height="${h}" rx="14"/></clipPath>
-<g clip-path="url(#c)"><rect width="${w}" height="${h}" fill="${t.bg}"/>${body}</g>
+<g clip-path="url(#c)">${bare ? '' : `<rect width="${w}" height="${h}" fill="${t.bg}"/>`}${body}</g>
 </svg>
 `;
 }
+
+/** The empty slots behind the blocks. */
+export const grid = (id, x, y, fill) =>
+  `<pattern id="${id}" x="${x}" y="${y}" width="${CELL}" height="${CELL}" patternUnits="userSpaceOnUse"><rect width="${BLOCK}" height="${BLOCK}" rx="${RX}" fill="${fill}"/></pattern>`;
 
 export function save(name, text) {
   const dir = new URL('../assets/', import.meta.url);

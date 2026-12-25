@@ -5,50 +5,56 @@
   <img src="assets/banner-light.svg" width="100%" alt="Ankit Das. Building things. Breaking things. Shipping things.">
 </picture>
 
-I'm Ankit, a developer from Kolkata. I build websites, desktop apps and tools, mostly in TypeScript and lately in Rust.
+I'm Ankit, an SDE at **Forge IT Systems** in Kolkata, where I build mobile apps in React Native and desktop software. Outside work I make websites and tools, and design the interfaces and brand kits that go with them.
 
 [Portfolio](https://ankitverse.netlify.app) · [LinkedIn](https://www.linkedin.com/in/ankit-das-846262253) · [Instagram](https://instagram.com/itz_an.kit_) · [Email](mailto:ankitdasxisc@gmail.com)
 
+## What I'm into
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/now-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/now-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg">
+  <img src="assets/now-light.svg" width="100%" alt="Agentic workflows, reverse engineering, learning Rust, 3D and graphics with Sculta, UI/UX and brand kits, and games">
+</picture>
+
 ## Selected work
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/itz-ankit/moltzip"><img src="assets/work/moltzip.webp" width="100%" alt="The MoltZip app before and during an extraction"></a>
-<h3><a href="https://github.com/itz-ankit/moltzip">MoltZip</a></h3>
-Unpacks big archives on a nearly full disk: the archive shrinks as the files come out. Open source, for Windows and macOS.<br><br>
-<code>Rust</code> <code>egui</code> &nbsp; <a href="https://github.com/itz-ankit/moltzip/releases/latest">Download</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://zing-soda.vercel.app"><img src="assets/work/zing-soda.webp" width="100%" alt="The Zing! Soda carousel on its Lime Lightning flavour"></a>
-<h3><a href="https://zing-soda.vercel.app">Zing! Soda</a></h3>
-A product carousel with 3D cans and fruit, baked to images so the page ships no 3D code.<br><br>
-<code>TypeScript</code> <code>three.js</code> &nbsp; <a href="https://zing-soda.vercel.app">Live</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="assets/work/kafka.webp" width="100%" alt="The Kafka assistant opening Spotify from a chat message">
-<h3>Kafka</h3>
-A desktop companion you talk to. It opens apps, finds files, drafts emails and answers out loud.<br><br>
-<code>Electron</code> <code>React</code> <code>Gemini</code>
-</td>
-<td width="50%" valign="top">
-<img src="assets/work/judith.webp" width="100%" alt="The Judith Johnson brand guide and a guide cover">
-<h3>Judith Johnson</h3>
-A brand system and long-form guides for a consciousness mentor, from the palette to the printed page.<br><br>
-<code>Brand identity</code> <code>Editorial</code>
-</td>
-</tr>
-</table>
+<a href="https://github.com/itz-ankit/moltzip"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-moltzip-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/work-moltzip-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-moltzip-dark.svg">
+  <img src="assets/work-moltzip-light.svg" width="100%" alt="MoltZip: unpacks big archives on a nearly full disk. Rust, egui, open source.">
+</picture></a>
 
-## What I build with
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-zing-soda-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/work-zing-soda-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-zing-soda-dark.svg">
+  <img src="assets/work-zing-soda-light.svg" width="100%" alt="Zing! Soda: a product carousel full of 3D cans and fruit, with no 3D code on the page. TypeScript, three.js.">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-kafka-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/work-kafka-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-kafka-dark.svg">
+  <img src="assets/work-kafka-light.svg" width="100%" alt="Kafka: a desktop companion you talk to. Electron, React, Gemini.">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-judith-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/work-judith-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-judith-dark.svg">
+  <img src="assets/work-judith-light.svg" width="100%" alt="Judith Johnson: a brand kit and printed guides for a consciousness mentor.">
+</picture>
+
+## Stack
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/stack-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" width="100%" alt="TypeScript, React, Next.js, Tailwind, GSAP, three.js, Vite, Node.js, Express, Supabase, PostgreSQL, Electron, Rust and Python">
+  <img src="assets/stack-light.svg" width="100%" alt="TypeScript, JavaScript, Python, Rust, C++, C, Java, React, Next.js, Tailwind, Vite, GSAP, Motion, three.js, React Native, Electron, Firebase, Claude, OpenAI, Gemini, MCP, Node.js, Express, Fastify, PostgreSQL, Supabase, Prisma, Redis, Figma, Canva, Docker, Git, GitHub Actions, Vercel and Netlify">
 </picture>
 
 ## Lately
@@ -60,4 +66,4 @@ A brand system and long-form guides for a consciousness mentor, from the palette
   <img src="https://raw.githubusercontent.com/itz-ankit/itz-ankit/output/activity-light.svg" width="100%" alt="Contributions in the last year, week by week">
 </picture>
 
-Most of it happens in private repositories. Away from the keyboard it's video games and anime.
+Most of it happens in private repositories.

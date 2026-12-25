@@ -103,7 +103,7 @@ function banner(t, { w, h, lines, top, phrases, role }) {
 <rect width="${w}" height="${h}" fill="url(#g)" mask="url(#m)"/>
 <g class="ship">${blocks.join('')}</g>
 ${PHRASES.map((p, i) => `<text class="b p p${i}" x="${phrases.x[i] ?? left}" y="${phrases.y[i]}" font-size="${phrases.size}" letter-spacing="-.5">${p}</text>`).join('\n')}
-<text x="${role.x}" y="${role.y}" font-size="${role.size}" fill="${t.dim}" text-anchor="${role.anchor}">SDE, builder, open source</text>`;
+<text x="${role.x}" y="${role.y}" font-size="${role.size}" fill="${t.dim}" text-anchor="${role.anchor}">SDE at Forge IT Systems</text>`;
   return svg({ w, h, t, title: 'Ankit Das. Building things. Breaking things. Shipping things.', css, body });
 }
 
