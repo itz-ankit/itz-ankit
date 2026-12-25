@@ -32,12 +32,14 @@ I'm Ankit, an SDE at **Forge IT Systems** in Kolkata, where I build mobile apps 
 </p>
 
 <p>
+<a href="https://zing-soda.vercel.app">
 <picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-zing-soda-dark-phone.svg">
 <source media="(max-width: 600px)" srcset="assets/work-zing-soda-light-phone.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/work-zing-soda-dark.svg">
 <img src="assets/work-zing-soda-light.svg" width="100%" alt="Zing! Soda: a product carousel full of 3D cans and fruit, with no 3D code on the page. TypeScript, three.js.">
 </picture>
+</a>
 </p>
 
 <p>
