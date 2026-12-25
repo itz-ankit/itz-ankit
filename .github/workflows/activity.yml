@@ -1,0 +1,33 @@
+name: Activity wall
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/activity.mjs, scripts/lib.mjs, .github/workflows/activity.yml]
+
+permissions:
+  contents: write
+
+concurrency: activity
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/activity.mjs "$GITHUB_REPOSITORY_OWNER"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The drawings live alone on the "output" branch, replaced each time, so main stays clean.
+      - name: Publish to the output branch
+        run: |
+          mkdir out && cp assets/activity-*.svg out/ && cd out
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Update activity wall"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" output

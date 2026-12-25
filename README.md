@@ -1,46 +1,79 @@
-<p align="center"><img src="https://steamuserimages-a.akamaihd.net/ugc/974371140838419683/37333B03674D36B332D83A12A0E85082B6193466/" alt="animated" height="190" /> </p>
-<h1 align="center">・━━━━━━━ Ankit here ━━━━━━━・</h1>
-<h3 align="center">A passionate beginner</h3>
-<!-- <img src="./ankit.svg" alt="Ankit" /> -->
-<p align="center">
-  <img src="./hello.gif" alt="animated" height="200" width="200"/>
-</p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/banner-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Ankit Das. Building things. Breaking things. Shipping things.">
+</picture>
 
+I'm Ankit, a developer from Kolkata. I build websites, desktop apps and tools, mostly in TypeScript and lately in Rust.
 
-<p align="center"> <img src="https://komarev.com/ghpvc/?username=your-github-username&abbreviated=true" alt="itz-ankit" /> <img src="https://img.shields.io/badge/WELCOME :)-blueviolet?style=flat" alt="Welcome" /> </p>
+**[See the work running live](https://itz-ankit.github.io/project-repository/)** · [Portfolio](https://ankitverse.netlify.app) · [LinkedIn](https://www.linkedin.com/in/ankit-das-846262253) · [Instagram](https://instagram.com/itz_an.kit_) · [Email](mailto:ankitdasxisc@gmail.com)
 
-- 🌱 I’m currently learning **Typescript**
+## Selected work
 
-- 🤝 I’m looking for help with **Machine Learning**
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/itz-ankit/moltzip"><img src="assets/work/moltzip.webp" width="100%" alt="The MoltZip app before and during an extraction"></a>
+<h3><a href="https://github.com/itz-ankit/moltzip">MoltZip</a></h3>
+Unpacks big archives on a nearly full disk: the archive shrinks as the files come out. Open source, for Windows and macOS.<br><br>
+<code>Rust</code> <code>egui</code> &nbsp; <a href="https://github.com/itz-ankit/moltzip/releases/latest">Download</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://zing-soda.vercel.app"><img src="assets/work/zing-soda.webp" width="100%" alt="The Zing! Soda carousel on its Lime Lightning flavour"></a>
+<h3><a href="https://zing-soda.vercel.app">Zing! Soda</a></h3>
+A product carousel with 3D cans and fruit, baked to images so the page ships no 3D code.<br><br>
+<code>TypeScript</code> <code>three.js</code> &nbsp; <a href="https://zing-soda.vercel.app">Live</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://www.redefiners.studio"><img src="assets/work/redefiners.webp" width="100%" alt="The opening screen of the ReDefiners website"></a>
+<h3><a href="https://www.redefiners.studio">ReDefiners</a></h3>
+A studio website told as one scroll story, with a gold line that draws itself from section to section.<br><br>
+<code>Next.js</code> <code>GSAP</code> &nbsp; <a href="https://www.redefiners.studio">Live</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://itz-ankit.github.io/project-repository/work/redefiners-hq"><img src="assets/work/redefiners-hq.webp" width="100%" alt="The ReDefiners HQ dashboard with sample data"></a>
+<h3><a href="https://itz-ankit.github.io/project-repository/work/redefiners-hq">ReDefiners HQ</a></h3>
+The platform a studio runs on: projects, tasks, leads and a permission matrix that decides who sees what.<br><br>
+<code>Next.js</code> <code>Express</code> <code>Supabase</code> &nbsp; <a href="https://itz-ankit.github.io/project-repository/work/redefiners-hq">Demo</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://itz-ankit.github.io/project-repository/work/kafka-desktop-assistant"><img src="assets/work/kafka.webp" width="100%" alt="The Kafka assistant opening Spotify from a chat message"></a>
+<h3><a href="https://itz-ankit.github.io/project-repository/work/kafka-desktop-assistant">Kafka</a></h3>
+A desktop companion you talk to. It opens apps, finds files, drafts emails and answers out loud.<br><br>
+<code>Electron</code> <code>React</code> <code>Gemini</code> &nbsp; <a href="https://itz-ankit.github.io/project-repository/work/kafka-desktop-assistant">Demo</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://itz-ankit.github.io/project-repository/work/judith-johnson"><img src="assets/work/judith.webp" width="100%" alt="The Judith Johnson brand guide and a guide cover"></a>
+<h3><a href="https://itz-ankit.github.io/project-repository/work/judith-johnson">Judith Johnson</a></h3>
+A brand system and long-form guides for a consciousness mentor, from the palette to the printed page.<br><br>
+<code>Brand identity</code> <code>Editorial</code> &nbsp; <a href="https://itz-ankit.github.io/project-repository/work/judith-johnson">Case study</a>
+</td>
+</tr>
+</table>
 
-- 💬 Ask me about **Python, C, Java, Web Development, Discord Bots**
+## What I build with
 
-- 📫 How to reach me **ankitdasxisc@gmail.com**
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/stack-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="TypeScript, React, Next.js, Tailwind, GSAP, three.js, Vite, Node.js, Express, Supabase, PostgreSQL, Electron, Rust and Python">
+</picture>
 
-- ⚡ Fun fact **I love to play video games | Anime watcher**
+## Lately
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://instagram.com/itz_an.kit_" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="itz_an.kit_" height="30" width="40" /></a>
-<a href="https://www.leetcode.com/itz_ankit" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="itz_ankit" height="30" width="40" /></a>
-<a href="https://discord.gg/𝙔𝙪𝙠𝙞𝙝𝙞𝙧𝙖࿐#0431" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/discord.svg" alt="𝙔𝙪𝙠𝙞𝙝𝙞𝙧𝙖࿐#0431" height="30" width="40" /></a>
-</p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/itz-ankit/itz-ankit/output/activity-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/itz-ankit/itz-ankit/output/activity-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/itz-ankit/itz-ankit/output/activity-dark.svg">
+  <img src="https://raw.githubusercontent.com/itz-ankit/itz-ankit/output/activity-light.svg" width="100%" alt="Contributions in the last year, week by week">
+</picture>
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a> <a href="https://www.chartjs.org" target="_blank" rel="noreferrer"> <img src="https://www.chartjs.org/media/logo-title.svg" alt="chartjs" width="40" height="40"/> </a> <a href="https://d3js.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/d3js/d3js-original.svg" alt="d3js" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://nextjs.org/" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="nextjs" width="40" height="40"/> </a> <a href="https://nodejs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40"/> </a> <a href="https://www.postgresql.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/> </a> <a href="https://postman.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit_learn" width="40" height="40"/> </a> <a href="https://www.sqlite.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="sqlite" width="40" height="40"/> </a> <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="tailwind" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> <a href="https://vuejs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original-wordmark.svg" alt="vuejs" width="40" height="40"/> </a> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> </p>
+Most of it happens in private repositories. Away from the keyboard it's video games and anime.
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=itz-ankit&theme=highcontrast&show_icons=true&locale=en&layout=compact" alt="itz-ankit" />
-</p>
-
-<p align="center">&nbsp;<img src="https://github-readme-stats.vercel.app/api?username=itz-ankit&theme=highcontrast&show_icons=true&locale=en" alt="itz-ankit" /></p>
-
-<p align="center">
-  <img src="./streak.svg" alt="streak" />
-</p>
-
-<p align="center"> <img src="https://quotes-github-readme.vercel.app/api?type=vetical&theme=tokyonight"/></p>
-
-<p align="center">
-  <img src="https://share.creavite.co/BdajDBlrx2A7dIJh.gif" alt="animated" height="90" width="1900" style="border-radius: 8px;" />
-</p>
+<sub>Every graphic here is drawn by the <a href="scripts">scripts in this repo</a>, and the activity wall redraws itself daily.</sub>
