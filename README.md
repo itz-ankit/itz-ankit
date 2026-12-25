@@ -26,7 +26,7 @@ I'm Ankit, an SDE at **Forge IT Systems** in Kolkata, where I build mobile apps 
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-moltzip-dark-phone.svg">
 <source media="(max-width: 600px)" srcset="assets/work-moltzip-light-phone.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/work-moltzip-dark.svg">
-<img src="assets/work-moltzip-light.svg" width="100%" alt="MoltZip: unpacks big archives on a nearly full disk. Rust, egui, open source.">
+<img src="assets/work-moltzip-light.svg" width="100%" alt="MoltZip, shown as a zipper opening as files come out: unpacks big archives on a nearly full disk. Rust, egui, open source.">
 </picture>
 </a>
 </p>
