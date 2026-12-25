@@ -7,7 +7,7 @@
 
 I'm Ankit, a developer from Kolkata. I build websites, desktop apps and tools, mostly in TypeScript and lately in Rust.
 
-**[See the work running live](https://itz-ankit.github.io/project-repository/)** · [Portfolio](https://ankitverse.netlify.app) · [LinkedIn](https://www.linkedin.com/in/ankit-das-846262253) · [Instagram](https://instagram.com/itz_an.kit_) · [Email](mailto:ankitdasxisc@gmail.com)
+[Portfolio](https://ankitverse.netlify.app) · [LinkedIn](https://www.linkedin.com/in/ankit-das-846262253) · [Instagram](https://instagram.com/itz_an.kit_) · [Email](mailto:ankitdasxisc@gmail.com)
 
 ## Selected work
 
@@ -28,30 +28,16 @@ A product carousel with 3D cans and fruit, baked to images so the page ships no 
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://www.redefiners.studio"><img src="assets/work/redefiners.webp" width="100%" alt="The opening screen of the ReDefiners website"></a>
-<h3><a href="https://www.redefiners.studio">ReDefiners</a></h3>
-A studio website told as one scroll story, with a gold line that draws itself from section to section.<br><br>
-<code>Next.js</code> <code>GSAP</code> &nbsp; <a href="https://www.redefiners.studio">Live</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://itz-ankit.github.io/project-repository/work/redefiners-hq"><img src="assets/work/redefiners-hq.webp" width="100%" alt="The ReDefiners HQ dashboard with sample data"></a>
-<h3><a href="https://itz-ankit.github.io/project-repository/work/redefiners-hq">ReDefiners HQ</a></h3>
-The platform a studio runs on: projects, tasks, leads and a permission matrix that decides who sees what.<br><br>
-<code>Next.js</code> <code>Express</code> <code>Supabase</code> &nbsp; <a href="https://itz-ankit.github.io/project-repository/work/redefiners-hq">Demo</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://itz-ankit.github.io/project-repository/work/kafka-desktop-assistant"><img src="assets/work/kafka.webp" width="100%" alt="The Kafka assistant opening Spotify from a chat message"></a>
-<h3><a href="https://itz-ankit.github.io/project-repository/work/kafka-desktop-assistant">Kafka</a></h3>
+<img src="assets/work/kafka.webp" width="100%" alt="The Kafka assistant opening Spotify from a chat message">
+<h3>Kafka</h3>
 A desktop companion you talk to. It opens apps, finds files, drafts emails and answers out loud.<br><br>
-<code>Electron</code> <code>React</code> <code>Gemini</code> &nbsp; <a href="https://itz-ankit.github.io/project-repository/work/kafka-desktop-assistant">Demo</a>
+<code>Electron</code> <code>React</code> <code>Gemini</code>
 </td>
 <td width="50%" valign="top">
-<a href="https://itz-ankit.github.io/project-repository/work/judith-johnson"><img src="assets/work/judith.webp" width="100%" alt="The Judith Johnson brand guide and a guide cover"></a>
-<h3><a href="https://itz-ankit.github.io/project-repository/work/judith-johnson">Judith Johnson</a></h3>
+<img src="assets/work/judith.webp" width="100%" alt="The Judith Johnson brand guide and a guide cover">
+<h3>Judith Johnson</h3>
 A brand system and long-form guides for a consciousness mentor, from the palette to the printed page.<br><br>
-<code>Brand identity</code> <code>Editorial</code> &nbsp; <a href="https://itz-ankit.github.io/project-repository/work/judith-johnson">Case study</a>
+<code>Brand identity</code> <code>Editorial</code>
 </td>
 </tr>
 </table>
@@ -75,5 +61,3 @@ A brand system and long-form guides for a consciousness mentor, from the palette
 </picture>
 
 Most of it happens in private repositories. Away from the keyboard it's video games and anime.
-
-<sub>Every graphic here is drawn by the <a href="scripts">scripts in this repo</a>, and the activity wall redraws itself daily.</sub>
