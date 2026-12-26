@@ -35,7 +35,7 @@ function reverse(t) {
 @keyframes rv{0%,8%{transform:scaleY(1)}13%,66%{transform:scaleY(0)}71%,100%{transform:scaleY(1)}}
 .sc{animation:sc 7s infinite both}@keyframes sc{0%,6%{transform:translateX(-8px);opacity:0}8%{opacity:1}30%{transform:translateX(${W}px);opacity:1}31%,100%{transform:translateX(${W}px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rv:nth-of-type(n+1){transform:scaleY(0)}.sc{opacity:0}}`;
-  const text = bytes.map((b, i) => `<text class="b" x="${((i % 8) + 0.5) * cw - 1.5}" y="${Math.floor(i / 8) * ch + ch * 0.68}" font-size="19" text-anchor="middle" fill="${i < 2 ? t.accent : b === '00' ? t.dim : t.text}">${b}</text>`).join('');
+  const text = bytes.map((b, i) => `<text class="b" x="${((i % 8) + 0.5) * cw - 1.5}" y="${Math.floor(i / 8) * ch + ch * 0.68}" font-size="27" text-anchor="middle" fill="${i < 2 ? t.accent : b === '00' ? t.dim : t.text}">${b}</text>`).join('');
   const cover = bytes.map((_, i) => `<rect class="rv" style="animation-delay:${((i % 8) * 0.21).toFixed(2)}s" x="${(i % 8) * cw}" y="${Math.floor(i / 8) * ch}" width="${cw - 3}" height="${ch - 3}" rx="${RX}" fill="${t.block}"/>`).join('');
   return { css, solid: true, body: `<rect width="${W - 3}" height="${H - 3}" fill="${t.bg}"/>${text}${cover}<rect class="sc" y="-4" width="4" height="${H + 5}" rx="2" fill="${t.accent}"/>` };
 }
@@ -54,10 +54,9 @@ function crab(t) {
 /** A voxel model that prints itself layer by layer. */
 function voxels(t) {
   const s = 15, h = 17, ox = W / 2, oy = 86;
-  // Dark blocks are lit from above, light ones are shaded below.
-  const faces = (fill) => (fill === t.block && t === THEMES.light
-    ? [mix(fill, '#ffffff', 0.42), mix(fill, '#ffffff', 0.2), fill]
-    : [fill, mix(fill, '#000000', 0.22), mix(fill, '#000000', 0.42)]);
+  const faces = (fill) => (fill === t.block
+    ? (t === THEMES.light ? [t.tones[3], t.tones[2], t.tones[0]] : [t.tones[0], t.tones[2], t.tones[3]])
+    : [t.blush, fill, mix(fill, '#36191f', 0.4)]);
   const cube = (x, y, z, fill, delay) => {
     const px = ox + (x - y) * s * 1.732 * 0.62, k = s * 1.732 * 0.62, py = oy + (x + y) * s * 0.62 - z * h, m = s * 0.62;
     const [a, b, c] = faces(fill);
@@ -79,23 +78,23 @@ function voxels(t) {
 
 /** A layout being tried two ways, next to its palette. */
 function design(t) {
-  const soft = mix(t.slot, t.block, 0.3), mid = mix(t.slot, t.block, 0.6);
+  const soft = mix(t.slot, t.block, 0.28), mid = t.tones[2];
   const move = (n, dx, dy) => `.d${n}{animation:d${n} 7s infinite both cubic-bezier(.6,0,.2,1)}@keyframes d${n}{0%,18%{transform:none}30%,68%{transform:translate(${dx * CELL}px,${dy * CELL}px)}80%,100%{transform:none}}`;
   const css = move(0, 4, 0) + move(1, -7, 0) + move(2, 0, 0) + move(3, 7, 0) + move(4, -7, 0)
     + `.cu{animation:cu 7s infinite both cubic-bezier(.6,0,.2,1)}@keyframes cu{0%{transform:translate(20px,40px)}12%,18%{transform:none}30%{transform:translate(${4 * CELL}px,0)}62%,68%{transform:translate(${4 * CELL}px,0)}80%{transform:none}100%{transform:translate(20px,40px)}}`;
-  const swatches = [t.block, mid, soft, t.accent, mix(t.accent, t.block, 0.55)];
+  const swatches = [t.block, t.tones[2], t.tones[3], t.accent, t.blush];
   return { css, solid: true, body: `<rect x="-3" y="-3" width="${11 * CELL + 3}" height="${H + 3}" rx="6" fill="${t.bg}"/>`
     + box(0, 0, 2, 1, t.accent) + box(6, 0, 5, 1, soft)
     + box(0, 1.5, 7, 4, t.block, ' class="d0"') + box(7, 1.5, 4, 4, mid, ' class="d1"')
     + box(0, 6, 4, 3, soft, ' class="d3"') + box(4, 6, 3, 3, mid) + box(7, 6, 4, 3, soft, ' class="d4"')
     + swatches.map((s, i) => box(13, i * 1.8, 2, 1.8, s)).join('')
-    + `<text class="b" x="${15.8 * CELL}" y="${4.1 * CELL}" font-size="66" letter-spacing="-2" fill="${t.text}">Aa</text><text x="${16 * CELL}" y="${8.3 * CELL}" font-size="19" fill="${t.dim}">Bold 700</text>`
+    + `<text class="b" x="${15.8 * CELL}" y="${4.1 * CELL}" font-size="88" fill="${t.text}">Aa</text><text x="${16 * CELL}" y="${8.3 * CELL}" font-size="19" fill="${t.dim}">Jersey 15</text>`
     + `<path class="cu" transform-origin="0 0" d="M88 76l0 27 7-6 5 12 6-2.600-5-11.500 9-.6z" fill="${t.accent}" stroke="${t.bg}" stroke-width="2.500" stroke-linejoin="round"/>` };
 }
 
 /** The piece you always wait for. */
 function game(t) {
-  const c0 = 5, gap = 7, mid = mix(t.slot, t.block, 0.62);
+  const c0 = 5, gap = 7, mid = t.tones[2];
   const css = `.gp{animation:gp 5s infinite both}@keyframes gp{${range(8).map((i) => `${i * 4}%{transform:translateY(${(i - 7) * CELL}px);animation-timing-function:steps(1)}`).join('')}30%,54%{transform:none;opacity:1}58%,99%{transform:none;opacity:0}100%{transform:translateY(${-7 * CELL}px);opacity:0}}
 .gr{animation:gr 5s infinite both}@keyframes gr{0%{opacity:0}4%,46%{opacity:1;fill:var(--f)}49%,52%{fill:${t.accent};opacity:1}58%,96%{opacity:0;fill:${t.accent}}100%{opacity:0;fill:var(--f)}}
 .gt{animation:gt 5s infinite both}@keyframes gt{0%{opacity:0}4%,58%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.5)}66%,92%{transform:translateY(${4 * CELL}px);opacity:1}97%,100%{transform:translateY(${4 * CELL}px);opacity:0}}`;
@@ -126,16 +125,16 @@ function now(t, { w, perRow, gap, th, scale, title, sub }) {
     const s = scene(t);
     css += s.css;
     const sx = (tw - (W - 3) * scale) / 2;
-    return `<g transform="translate(${x.toFixed(1)} ${y})"><rect width="${tw.toFixed(1)}" height="${th}" rx="14" fill="${t.bg}"/>`
+    return `<g transform="translate(${x.toFixed(1)} ${y})"><rect width="${tw.toFixed(1)}" height="${th}" rx="6" fill="${t.bg}"/>`
       + `<svg x="0" y="0" width="${tw.toFixed(1)}" height="${(H * scale + sx * 1.6).toFixed(1)}"><g transform="translate(${sx.toFixed(1)} ${sx.toFixed(1)}) scale(${scale})"><rect width="${W}" height="${H}" fill="url(#gn)"/>${s.body}</g></svg>`
-      + `<text class="b" x="${sx.toFixed(1)}" y="${(H * scale + sx + title * 1.75).toFixed(1)}" font-size="${title}" letter-spacing="-.4" fill="${t.text}">${name}</text>`
-      + (sub ? `<text x="${sx.toFixed(1)}" y="${(H * scale + sx + title * 1.75 + sub * 1.6).toFixed(1)}" font-size="${sub}" fill="${t.dim}">${text}</text>` : '') + '</g>';
+      + `<text class="b" x="${sx.toFixed(1)}" y="${(H * scale + sx + title * 1.34).toFixed(1)}" font-size="${title}" fill="${t.text}">${name}</text>`
+      + (sub ? `<text x="${sx.toFixed(1)}" y="${(H * scale + sx + title * 1.34 + sub * 1.6).toFixed(1)}" font-size="${sub}" fill="${t.dim}">${text}</text>` : '') + '</g>';
   }).join('\n');
   css += '@media (prefers-reduced-motion:reduce){*{animation:none!important}}';
   return svg({ w, h, t, bare: true, title: TILES.map(([, a, b]) => `${a}: ${b}`).join('. '), css, body: defs + body });
 }
 
 for (const [name, t] of Object.entries(THEMES)) {
-  save(`now-${name}.svg`, now(t, { w: 1280, perRow: 3, gap: 16, th: 274, scale: 1, title: 25, sub: 18.5 }));
-  save(`now-${name}-phone.svg`, now(t, { w: 640, perRow: 2, gap: 12, th: 206, scale: 0.75, title: 24, sub: 0 }));
+  save(`now-${name}.svg`, now(t, { w: 1280, perRow: 3, gap: 16, th: 274, scale: 1, title: 33, sub: 18.5 }));
+  save(`now-${name}-phone.svg`, now(t, { w: 640, perRow: 2, gap: 12, th: 206, scale: 0.75, title: 33, sub: 0 }));
 }

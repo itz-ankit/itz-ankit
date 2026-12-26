@@ -44,7 +44,7 @@ function poster(t, p, i, phone) {
   const right = !phone && i % 2 === 1;
   const cx = right ? w - pad - cw : pad;
   const tx = phone ? pad + 6 : right ? 52 : cw + pad + 46;
-  const s = phone ? { title: 46, text: 26, max: 43, tag: 22 } : { title: 54, text: 24, max: 40, tag: 20 };
+  const s = phone ? { title: 68, text: 26, max: 43, tag: 22 } : { title: 80, text: 24, max: 40, tag: 20 };
   const lines = wrap(p.text, s.max);
   const ty = phone ? ch + pad + 74 : ch + pad - 96 - lines.length * s.text * 1.42;
   const tagY = ty + 30 + lines.length * s.text * 1.42 + (phone ? 12 : 16);
@@ -59,7 +59,7 @@ function poster(t, p, i, phone) {
   let x = tx;
   const tags = p.tags.map((tag) => {
     const tw = Math.round(tag.length * s.tag * 0.56 + s.tag * 1.5);
-    const out = `<rect x="${x}" y="${tagY.toFixed(1)}" width="${tw}" height="${s.tag * 1.9}" rx="8" fill="${t.slot}"/><text x="${x + tw / 2}" y="${(tagY + s.tag * 1.28).toFixed(1)}" font-size="${s.tag}" fill="${t.text}" text-anchor="middle">${tag}</text>`;
+    const out = `<rect x="${x}" y="${tagY.toFixed(1)}" width="${tw}" height="${s.tag * 1.9}" rx="3" fill="${t.slot}"/><text x="${x + tw / 2}" y="${(tagY + s.tag * 1.28).toFixed(1)}" font-size="${s.tag}" fill="${t.text}" text-anchor="middle">${tag}</text>`;
     x += tw + 10;
     return out;
   }).join('');
@@ -67,11 +67,11 @@ function poster(t, p, i, phone) {
   const gx = right ? 0 : cw + pad * 2 - 6;
   const body = `<defs>${grid('g', mx % CELL, my % CELL, t.slot)}
 <linearGradient id="f" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#000"/></linearGradient><mask id="k"><rect width="${w}" height="${h}" fill="url(#f)"/></mask>
-<clipPath id="v"><rect x="${cx}" y="${pad}" width="${cw}" height="${ch}" rx="10"/></clipPath></defs>
+<clipPath id="v"><rect x="${cx}" y="${pad}" width="${cw}" height="${ch}" rx="4"/></clipPath></defs>
 ${phone ? '' : `<rect x="${gx}" width="${w - cw - pad * 2 + 6}" height="${h}" fill="url(#g)" mask="url(#k)" opacity=".7"/>`}
 <image x="${cx}" y="${pad}" width="${cw}" height="${ch}" clip-path="url(#v)" href="data:image/webp;base64,${cover}"/>
 <g transform="translate(${phone ? w - pad - 9 * CELL * ms : mx} ${my}) scale(${ms})">${mark}</g>
-<text class="b" x="${tx - 2}" y="${ty.toFixed(1)}" font-size="${s.title}" letter-spacing="-1.500" fill="${t.text}">${p.title}</text>
+<text class="b" x="${tx - 2}" y="${ty.toFixed(1)}" font-size="${s.title}" fill="${t.text}">${p.title}</text>
 ${lines.map((l, n) => `<text x="${tx}" y="${(ty + 22 + (n + 1) * s.text * 1.42 - 6).toFixed(1)}" font-size="${s.text}" fill="${t.dim}">${l}</text>`).join('')}
 ${tags}`;
   return svg({ w, h, t, title: `${p.title}. ${p.text}`, css, body });

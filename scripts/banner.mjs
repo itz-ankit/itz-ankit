@@ -1,5 +1,5 @@
 /**
- * The banner: the name is built from blocks, breaks apart, gets packed into a crate and ships.
+ * The banner: the name is built from blocks, breaks apart, gets packed into a crate with a face and ships.
  *   node scripts/banner.mjs
  */
 import { BLOCK, CELL, RX, THEMES, rect, save, svg } from './lib.mjs';
@@ -50,15 +50,20 @@ function banner(t, { w, h, lines, top, phrases, role }) {
   const cy = top + Math.floor((rows - ROWS) / 2) * CELL;
   if (list.length !== CRATE * ROWS) throw new Error(`${list.length} blocks don't fill the crate`);
 
-  // The I becomes the crate's two middle columns. The rest fill it from left to right around them.
-  const half = (CRATE - 2) / 2;
-  let plain = 0, stripe = 0;
-  const blocks = list.map(({ c, r, stripe: s }) => {
+  // The I becomes the crate's two cheeks, 3 x 3 each. The rest fill it around them.
+  const cheek = (c, r) => r >= 5 && r <= 7 && ((c >= 7 && c <= 9) || (c >= 24 && c <= 26));
+  const spots = Array.from({ length: CRATE * ROWS }, (_, i) => [Math.floor(i / ROWS), i % ROWS]);
+  // Lit from above like the hair in the picture, with a ragged edge between the tones.
+  for (const b of list) b.tone = Math.max(0, Math.min(3, Math.floor(((b.r % (ROWS + 2)) + rnd() * 2.6 - 2.2) / 2.3)));
+  // The lightest blocks go to the top of the crate, so its face is shaded the same way.
+  const byRow = spots.filter(([c, r]) => !cheek(c, r)).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  list.filter((b) => !b.stripe).sort((a, b) => a.tone - b.tone || a.c - b.c).forEach((b, i) => { b.spot = byRow[i]; });
+  const pink = spots.filter(([c, r]) => cheek(c, r));
+  const blocks = list.map(({ c, r, stripe: s, tone: shade, spot }) => {
     const x = left + c * CELL, y = top + r * CELL;
-    const n = s ? stripe++ : plain++;
-    const k = Math.floor(n / ROWS);
-    const kc = s ? half + k : k < half ? k : k + 2;
-    const px = cx + kc * CELL - x, py = cy + (n % ROWS) * CELL - y;
+    const [kc, kr] = s ? pink.shift() : spot;
+    const px = cx + kc * CELL - x, py = cy + kr * CELL - y;
+    const tone = t.tones[shade];
     const a = rnd() * Math.PI * 2;
     const far = 45 + rnd() * 115;
     const bx = Math.cos(a) * far;
@@ -66,11 +71,17 @@ function banner(t, { w, h, lines, top, phrases, role }) {
     const by = Math.min(Math.sin(a) * far * 0.9, top + (rows + 1) * CELL - y);
     const spin = (rnd() - 0.5) * 320;
     const delay = (c / cols) * SPREAD * 0.8 + rnd() * SPREAD * 0.2;
-    return rect(x, y, s ? t.accent : t.block,
+    return rect(x, y, s ? t.accent : tone,
       ` class="k" style="--bx:${bx.toFixed(0)}px;--by:${by.toFixed(0)}px;--s:${spin.toFixed(0)}deg;--px:${px}px;--py:${py}px;animation-delay:${delay.toFixed(2)}s"`);
   });
 
+  // The face shows once everything is packed.
+  const face = [[11, 2], [12, 2], [11, 3], [12, 3], [11, 4], [12, 4], [21, 2], [22, 2], [21, 3], [22, 3], [21, 4], [22, 4],
+    [13, 5], [16, 5], [17, 5], [20, 5], [14, 6], [15, 6], [18, 6], [19, 6]]
+    .map(([c, r]) => `<rect x="${cx + c * CELL - 1}" y="${cy + r * CELL - 1}" width="${CELL}" height="${CELL}" fill="${t.ink}"/>`).join('');
+
   const css = `
+.fc{opacity:0;animation:fc ${LOOP}s infinite steps(1)}@keyframes fc{0%{opacity:0}84.5%{opacity:1}95%{opacity:0}}
 .k{transform-box:fill-box;transform-origin:center;animation:k ${LOOP}s both infinite}
 .ship{animation:ship ${LOOP}s infinite}
 @keyframes k{
@@ -91,7 +102,7 @@ function banner(t, { w, h, lines, top, phrases, role }) {
 @keyframes p0{0%,61%{fill:${t.text}}63%,98%{fill:${t.dim}}100%{fill:${t.text}}}
 @keyframes p1{0%,61%{fill:${t.dim}}63%,77%{fill:${t.accent}}79%,100%{fill:${t.dim}}}
 @keyframes p2{0%,77%{fill:${t.dim}}79%,97%{fill:${t.text}}99%,100%{fill:${t.dim}}}
-@media (prefers-reduced-motion:reduce){.k,.ship,.p{animation:none}.p{fill:${t.text}}}`;
+@media (prefers-reduced-motion:reduce){.k,.ship,.p,.fc{animation:none}.p{fill:${t.text}}}`;
 
   const ox = left % CELL, oy = top % CELL;
   const body = `
@@ -101,8 +112,8 @@ function banner(t, { w, h, lines, top, phrases, role }) {
 <mask id="m"><rect width="${w}" height="${h}" fill="url(#f)"/></mask>
 </defs>
 <rect width="${w}" height="${h}" fill="url(#g)" mask="url(#m)"/>
-<g class="ship">${blocks.join('')}</g>
-${PHRASES.map((p, i) => `<text class="b p p${i}" x="${phrases.x[i] ?? left}" y="${phrases.y[i]}" font-size="${phrases.size}" letter-spacing="-.5">${p}</text>`).join('\n')}
+<g class="ship">${blocks.join('')}<g class="fc">${face}</g></g>
+${PHRASES.map((p, i) => `<text class="b p p${i}" x="${phrases.x[i] ?? left}" y="${phrases.y[i]}" font-size="${phrases.size}">${p}</text>`).join('\n')}
 <text x="${role.x}" y="${role.y}" font-size="${role.size}" fill="${t.dim}" text-anchor="${role.anchor}">SDE at Forge IT Systems</text>`;
   return svg({ w, h, t, title: 'Ankit Das. Building things. Breaking things. Shipping things.', css, body });
 }
@@ -110,12 +121,12 @@ ${PHRASES.map((p, i) => `<text class="b p p${i}" x="${phrases.x[i] ?? left}" y="
 for (const [name, t] of Object.entries(THEMES)) {
   save(`banner-${name}.svg`, banner(t, {
     w: 1280, h: 400, lines: ['ANKIT DAS'], top: 92,
-    phrases: { size: 30, x: [101, 351, 607], y: [343, 343, 343] },
+    phrases: { size: 42, x: [101, 359, 632], y: [343, 343, 343] },
     role: { x: 1178, y: 343, size: 22, anchor: 'end' },
   }));
   save(`banner-${name}-phone.svg`, banner(t, {
     w: 640, h: 720, lines: ['ANKIT', 'DAS'], top: 72,
-    phrases: { size: 42, x: [24, 24, 24], y: [536, 590, 644] },
+    phrases: { size: 58, x: [24, 24, 24], y: [536, 590, 644] },
     role: { x: 24, y: 690, size: 26, anchor: 'start' },
   }));
 }

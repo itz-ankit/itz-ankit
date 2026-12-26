@@ -7,7 +7,7 @@
 
 I'm Ankit, an SDE at **Forge IT Systems** in Kolkata, where I build mobile apps in React Native and desktop software. Outside work I make websites and tools, and design the interfaces and brand kits that go with them.
 
-[Portfolio](https://ankitverse.netlify.app) · [LinkedIn](https://www.linkedin.com/in/ankit-das-846262253) · [Instagram](https://instagram.com/itz_an.kit_) · [Email](mailto:ankitdasxisc@gmail.com)
+[Portfolio](https://ankitverse.netlify.app) · [LinkedIn](https://www.linkedin.com/in/ankitdas2112) · [Instagram](https://instagram.com/itz_an.kit_) · [Email](mailto:ankitdasxisc@gmail.com)
 
 ## What I'm into
 
