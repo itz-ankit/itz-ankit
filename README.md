@@ -60,6 +60,8 @@ I'm Ankit, an SDE at **Forge IT Systems** in Kolkata, where I build mobile apps 
 </picture>
 </p>
 
+More projects, with live demos, are in my [project repository](https://itz-ankit.github.io/project-repository).
+
 ## Stack
 
 <picture>
